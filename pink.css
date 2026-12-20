@@ -1,23 +1,20 @@
-/* Skin rosa para GamepadViewer (PS4). Se carga con editcss= sobre la skin PlayStation 4.
-   Base: skin morada de Marcopolodog, recoloreada a rosa. */
+/* Skin rosa carne para GamepadViewer (PS4). Se carga con editcss= sobre la skin PlayStation 4.
+   Base: skin morada de Marcopolodog. */
 
 @import url('https://marcopolodog.github.io/gistfilepurple.css');
 
 /* COLOR GENERAL
-   45 = giro de color en grados (morado -> rosa).
-   Si lo cambias, cambia también el -45 de .abxy por el mismo número en negativo. */
+   Este filtro convierte los contornos morados del mando (borde de los agarres, cruceta,
+   logo PS, dibujo del touchpad) en rosa carne. */
 .controller.ds4 {
-  filter: hue-rotate(45deg);
+  filter: hue-rotate(85deg) saturate(0.1) brightness(2.8) contrast(1.3);
 }
 
-/* Los hijos de ABXY giran en sentido contrario, así los colores
-   que se escriben aquí abajo son exactamente los que se ven. */
-.ds4 .abxy {
-  filter: hue-rotate(-45deg);
-}
+/* IMPORTANTE: los colores #9c0ccd de abajo parecen morados, pero el filtro de arriba
+   los convierte en el mismo rosa carne que los contornos. No los cambies. */
 
-/* Tapa el círculo grande que rodea los botones de la derecha.
-   Está en la imagen base: se cubre con un disco del color del cuerpo. */
+/* Tapa el círculo grande que rodea los botones de la derecha
+   (disco del color del cuerpo; también pasa por el filtro). */
 .controller.ds4 .abxy::before {
   content: "";
   position: absolute;
@@ -27,22 +24,47 @@
   height: 198px;
   margin: -99px 0 0 -99px;
   border-radius: 50%;
-  background: #110d12;
+  background: #0e0e13;
   z-index: -1;
 }
 
-/* Botones de la derecha: negros, sin símbolos, con un aro fino para que se vean */
+/* Botones de la derecha: disco negro, sin borde, con el símbolo en rosa carne */
 .controller.ds4 .abxy .button {
-  background-image: none !important;
   background-color: #000000 !important;
-  border: 3px solid #6b1f45;
-  box-sizing: border-box;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 55px 55px !important;
+  border: 0;
   border-radius: 50%;
+  box-shadow: none;
 }
 
-/* Pulsado: se rellena de rosa rojizo, sin resplandor */
+.controller.ds4 .abxy .button.a {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M16 16L39 39M39 16L16 39' fill='none' stroke='%239c0ccd' stroke-width='3.4' stroke-linecap='round'/></svg>") !important;
+}
+.controller.ds4 .abxy .button.b {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><circle cx='27.5' cy='27.5' r='13' fill='none' stroke='%239c0ccd' stroke-width='3.4'/></svg>") !important;
+}
+.controller.ds4 .abxy .button.x {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><rect x='15' y='15' width='25' height='25' rx='1.5' fill='none' stroke='%239c0ccd' stroke-width='3.4'/></svg>") !important;
+}
+.controller.ds4 .abxy .button.y {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M27.5 13.5L41.5 38.5H13.5Z' fill='none' stroke='%239c0ccd' stroke-width='3.4' stroke-linejoin='round'/></svg>") !important;
+}
+
+/* Pulsado: el disco se rellena de rosa carne y el símbolo pasa a negro */
 .controller.ds4 .abxy .button.pressed {
-  background-color: #cf1556 !important;
-  border-color: #cf1556;
-  box-shadow: none;
+  background-color: #9c0ccd !important;
+}
+.controller.ds4 .abxy .button.a.pressed {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M16 16L39 39M39 16L16 39' fill='none' stroke='%23000000' stroke-width='3.4' stroke-linecap='round'/></svg>") !important;
+}
+.controller.ds4 .abxy .button.b.pressed {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><circle cx='27.5' cy='27.5' r='13' fill='none' stroke='%23000000' stroke-width='3.4'/></svg>") !important;
+}
+.controller.ds4 .abxy .button.x.pressed {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><rect x='15' y='15' width='25' height='25' rx='1.5' fill='none' stroke='%23000000' stroke-width='3.4'/></svg>") !important;
+}
+.controller.ds4 .abxy .button.y.pressed {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M27.5 13.5L41.5 38.5H13.5Z' fill='none' stroke='%23000000' stroke-width='3.4' stroke-linejoin='round'/></svg>") !important;
 }
