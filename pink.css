@@ -10,12 +10,25 @@
   filter: hue-rotate(85deg) saturate(0.1) brightness(2.8) contrast(1.3);
 }
 
-/* IMPORTANTE: los colores #9c0ccd de abajo parecen morados, pero el filtro de arriba
-   los convierte en el mismo rosa carne que los contornos. No los cambies. */
+/* IMPORTANTE: los colores #9c0ccd y #0e0e13 de abajo parecen morado y gris, pero el filtro
+   de arriba los convierte en rosa carne y en el negro del cuerpo. No los cambies. */
 
-/* Tapa el círculo grande que rodea los botones de la derecha
-   (disco del color del cuerpo; también pasa por el filtro). */
+/* Tapa el círculo grande que rodea los botones de la derecha */
 .controller.ds4 .abxy::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 198px;
+  height: 198px;
+  margin: -99px 0 0 -99px;
+  border-radius: 50%;
+  background: #0e0e13;
+  z-index: -1;
+}
+
+/* Tapa el círculo grande que rodea la cruceta (lado izquierdo) */
+.controller.ds4 .dpad::before {
   content: "";
   position: absolute;
   left: 50%;
