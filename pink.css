@@ -1,22 +1,36 @@
-
 /* Skin rosa para GamepadViewer (PS4). Se carga con editcss= sobre la skin PlayStation 4.
    Base: skin morada de Marcopolodog, recoloreada a rosa. */
- 
+
 @import url('https://marcopolodog.github.io/gistfilepurple.css');
- 
-/* ---- COLOR GENERAL ----
+
+/* COLOR GENERAL
    45 = giro de color en grados (morado -> rosa).
-   Si lo cambias, cambia tambien el -45 de .abxy por el mismo numero en negativo. */
+   Si lo cambias, cambia también el -45 de .abxy por el mismo número en negativo. */
 .controller.ds4 {
   filter: hue-rotate(45deg);
 }
- 
-/* Los hijos de ABXY giran en sentido contrario, asi los colores
-   que se escriben aqui abajo son exactamente los que se ven. */
+
+/* Los hijos de ABXY giran en sentido contrario, así los colores
+   que se escriben aquí abajo son exactamente los que se ven. */
 .ds4 .abxy {
   filter: hue-rotate(-45deg);
 }
- 
+
+/* Tapa el círculo grande que rodea los botones de la derecha.
+   Está en la imagen base: se cubre con un disco del color del cuerpo. */
+.controller.ds4 .abxy::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 198px;
+  height: 198px;
+  margin: -99px 0 0 -99px;
+  border-radius: 50%;
+  background: #110d12;
+  z-index: -1;
+}
+
 /* Botones de la derecha: negros, sin símbolos, con un aro fino para que se vean */
 .controller.ds4 .abxy .button {
   background-image: none !important;
