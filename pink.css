@@ -1,0 +1,18 @@
+/* Recolor a rosa de la skin morada (Marcopolodog) para GamepadViewer.
+   Se carga con editcss= sobre la skin PlayStation 4.
+
+   AJUSTE: el numero 45 es el giro de color en grados.
+   Morado -> rosa chicle: 40-50. Mas rosado/rojizo: 60-70. Mas lila: 25-30.
+   Si cambias el 45 arriba, cambia el -45 de abajo por el mismo numero en negativo. */
+
+@import url('https://marcopolodog.github.io/gistfilepurple.css');
+
+/* Todo el mando gira de morado a rosa */
+.controller.ds4 {
+  filter: hue-rotate(45deg);
+}
+
+/* Los simbolos de ABXY conservan sus colores originales (giro contrario) */
+.ds4 .abxy {
+  filter: hue-rotate(-45deg);
+}
