@@ -1,0 +1,136 @@
+/* MODELO B - ARBOL (negro / amarillo)
+   Requiere en la misma carpeta que este archivo: arbol.jpg
+   Guardar este archivo como controllerStyle.css */
+
+body {
+    background-color: rgba(0, 0, 0, 0);
+    margin: 0px auto;
+    overflow: hidden;
+}
+
+.xbox.disconnected {
+    background: url(https://gamepadviewer.com/xbox-assets/disconnected.svgz);
+}
+
+.xbox.disconnected div {
+    display: none;
+}
+
+/* Paleta */
+.xbox {
+    --ring: #c8b83a;
+    --dark: #0b0b08;
+    --fill: #d6c63f;
+    --glow: rgba(214, 198, 63, 0.9);
+}
+
+/* ---------- BOTONES ABXY ---------- */
+.xbox .button {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    opacity: 1 !important;
+    border: 2px solid var(--ring);
+    color: var(--ring);
+    font: 700 22px/1 "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(rgba(8, 8, 6, 0.6), rgba(8, 8, 6, 0.6)),
+                url(arbol.jpg) center / cover no-repeat #0b0b08;
+    box-shadow: 0 0 0 3px #0e0e0e, inset 0 0 8px rgba(0, 0, 0, 0.8);
+    transform: scale(1);
+    transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.16s ease,
+                color 0.1s,
+                border-color 0.1s;
+}
+
+.xbox .button,
+.xbox .button.pressed {
+    background-position: center !important;
+}
+
+.xbox .button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: var(--fill);
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.xbox .button::after {
+    position: relative;
+    z-index: 1;
+}
+
+.xbox .button.pressed {
+    margin-top: 0px !important;
+    transform: scale(0.88);
+    color: var(--dark);
+    border-color: var(--fill);
+    box-shadow: 0 0 0 3px #0e0e0e, 0 0 20px 6px var(--glow);
+}
+
+.xbox .button.pressed::before {
+    opacity: 1;
+}
+
+.xbox .a::after { content: "A"; }
+.xbox .b::after { content: "B"; }
+.xbox .x::after { content: "X"; }
+.xbox .y::after { content: "Y"; }
+
+/* Posiciones (las mismas del ejemplo de Adam) */
+.xbox .a { top: 114px; left: 55px; }
+.xbox .b { top: 63px;  right: 0px; }
+.xbox .x { top: 63px;  left: 4px; }
+.xbox .y { top: 13px;  left: 55px; }
+
+/* ---------- STICKS ---------- */
+.xbox .stick {
+    position: absolute;
+    width: 83px;
+    height: 83px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    opacity: 1 !important;
+    border: 3px solid var(--ring);
+    background: linear-gradient(rgba(8, 8, 6, 0.5), rgba(8, 8, 6, 0.5)),
+                url(arbol.jpg) center / cover no-repeat #0b0b08;
+    box-shadow: 0 0 0 3px #0e0e0e,
+                inset 0 0 0 12px rgba(0, 0, 0, 0.35),
+                inset 0 0 10px rgba(0, 0, 0, 0.8);
+    transition: box-shadow 0.16s ease, border-color 0.16s, filter 0.16s;
+}
+
+.xbox .stick,
+.xbox .stick.pressed {
+    background-position: center !important;
+}
+
+.xbox .stick.pressed {
+    border-color: var(--fill);
+    filter: brightness(1.4);
+    box-shadow: 0 0 0 3px #0e0e0e,
+                0 0 22px 7px var(--glow),
+                inset 0 0 0 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- BUMPERS / GATILLOS ---------- */
+.xbox .bumper,
+.xbox .trigger {
+    transition: filter 0.12s ease;
+}
+
+.xbox .bumper.pressed,
+.xbox .trigger.pressed {
+    filter: drop-shadow(0 0 8px var(--glow)) brightness(1.4);
+}
