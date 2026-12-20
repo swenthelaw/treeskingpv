@@ -17,18 +17,18 @@
   filter: hue-rotate(-45deg);
 }
  
-/* ---- BOTONES DE LA DERECHA (triangulo, cuadrado, circulo, cruz) ----
-   En reposo: negros y sin simbolos. */
-.ds4 .button {
+/* Botones de la derecha: negros, sin símbolos, con un aro fino para que se vean */
+.controller.ds4 .abxy .button {
   background-image: none !important;
-  background-color: #000000;
+  background-color: #000000 !important;
+  border: 3px solid #6b1f45;
+  box-sizing: border-box;
   border-radius: 50%;
 }
- 
-/* Pulsado: rosa rojizo algo oscuro, con un resplandor suave.
-   Para cambiar el color, cambia los dos valores de abajo
-   (#c8325f y rgba(200, 50, 95, ...) son el mismo color). */
-.ds4 .button.pressed {
-  background-color: #c8325f;
-  box-shadow: 0 0 12px 2px rgba(200, 50, 95, 0.55);
+
+/* Pulsado: se rellena de rosa rojizo, sin resplandor */
+.controller.ds4 .abxy .button.pressed {
+  background-color: #cf1556 !important;
+  border-color: #cf1556;
+  box-shadow: none;
 }
