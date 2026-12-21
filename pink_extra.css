@@ -1,0 +1,57 @@
+/* Ajustes sobre pink_inline.css: sin tilt en palos, palos nuevos, cruceta visible, sin SHARE/OPTIONS pulsables.
+   Se carga con editcss= apuntando a ESTE archivo; él mismo importa pink_inline.css. */
+@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=12');
+
+/* Colores de los palos (cambia aqui el amarillo si lo quieres mas calido o mas palido) */
+.controller.ds4 {
+  --stick-cap: #0b0b0d;        /* negro casi puro, el justo para distinguirse del fondo */
+  --stick-gold: #d6c27c;       /* amarillo crema del anillo exterior */
+  --stick-well: #7a6c37;       /* amarillo oscuro de lo que hay detras del palo */
+  --dpad-outline: #dcd5c9;     /* crema de la skin */
+}
+
+/* PALOS: sin inclinacion (GPV la escribe inline, por eso !important) */
+.controller.ds4 .stick,
+.controller.ds4 .stick.left,
+.controller.ds4 .stick.right {
+  transform: none !important;
+  border-radius: 50% !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+  background-size: 100% 100% !important;
+  background-image: radial-gradient(circle at 50% 50%,
+    var(--stick-cap) 0 29px,
+    #23201a 29px 31px,
+    var(--stick-gold) 31px 33px,
+    var(--stick-well) 33px 41px,
+    var(--stick-gold) 41px 44px,
+    transparent 44.5px) !important;
+}
+/* Palo pulsado: el casquete se rellena de amarillo */
+.controller.ds4 .stick.pressed,
+.controller.ds4 .stick.pressed.left,
+.controller.ds4 .stick.pressed.right {
+  background-position: 0 0 !important;
+  background-image: radial-gradient(circle at 50% 50%,
+    var(--stick-gold) 0 29px,
+    #23201a 29px 31px,
+    var(--stick-gold) 31px 33px,
+    var(--stick-well) 33px 41px,
+    var(--stick-gold) 41px 44px,
+    transparent 44.5px) !important;
+}
+
+/* SHARE / OPTIONS: quitar los indicadores que dibuja GPV */
+.controller.ds4 .back,
+.controller.ds4 .start {
+  display: none !important;
+}
+
+/* CRUCETA: contorno crema para que se vea sobre el fondo, sea cual sea la pieza */
+.controller.ds4 .dpad {
+  filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
+}
+.controller.ds4 .dpad .pressed {
+  filter: brightness(0) invert(1) sepia(.25) !important;
+}
