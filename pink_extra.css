@@ -54,16 +54,24 @@
   background-color: var(--dpad-outline) !important;
 }
 
-/* TOUCHPAD: borde crema a juego con cruceta y botones */
+/* TOUCHPAD: borde crema por fuera (si .touchpad existe, lo ancla ahi; si no, ajusta top/left/width/height) */
 .controller.ds4 .touchpad {
-  box-sizing: border-box !important;
-  border: 2px solid var(--dpad-outline) !important;
-  border-radius: 10px !important;
-  box-shadow: 0 0 6px rgba(220, 213, 201, 0.35), inset 0 0 4px rgba(220, 213, 201, 0.15) !important;
+  position: relative !important;
+  overflow: visible !important;
 }
-.controller.ds4 .touchpad.pressed {
+.controller.ds4 .touchpad::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -3px !important;
+  border: 2px solid var(--dpad-outline) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 6px rgba(220, 213, 201, 0.35) !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+.controller.ds4 .touchpad.pressed::after {
   border-color: var(--stick-gold) !important;
-  box-shadow: 0 0 10px rgba(214, 194, 124, 0.65), inset 0 0 6px rgba(214, 194, 124, 0.25) !important;
+  box-shadow: 0 0 10px rgba(214, 194, 124, 0.65) !important;
 }
 
 /* CRUCETA: contorno crema */
@@ -103,7 +111,7 @@
   background-origin: content-box !important;
   background-size: 49px 49px !important;
 }
-.controller.ds4 .abxy .button.y { left: 58.5px !important;  top: 12px !important; }
+.controller.ds4 .abxy .button.y { left: 58.5px !important;  top: 4.5px !important; }
 .controller.ds4 .abxy .button.a { left: 58.5px !important;  top: 108.5px !important; }
 .controller.ds4 .abxy .button.x { left: 6.5px !important;   top: 56.5px !important; }
 .controller.ds4 .abxy .button.b { left: 110.5px !important; top: 56.5px !important; }
