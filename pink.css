@@ -1,47 +1,18 @@
-/* Skin rosa carne para GamepadViewer (PS4). Se carga con editcss= sobre la skin PlayStation 4.
-   Base: skin morada de Marcopolodog. */
+* Skin rosa carne para GamepadViewer (PS4). Se carga con editcss= sobre la skin PlayStation 4.
+   Base: imagen propia (base.png) subida junto a este archivo. */
 
 @import url('https://marcopolodog.github.io/gistfilepurple.css');
 
-/* COLOR GENERAL
-   Este filtro convierte los contornos morados del mando (borde de los agarres, cruceta,
-   logo PS, dibujo del touchpad) en rosa carne. */
+/* BASE: el mando entero es una sola imagen (806 x 598, igual que la caja del mando) */
 .controller.ds4 {
-  filter: hue-rotate(85deg) saturate(0.1) brightness(2.8) contrast(1.3);
+  background-image: url("https://swenthelaw.github.io/treeskingpv/base.png") !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+  background-size: 806px 598px !important;
+  filter: none !important;
 }
 
-/* IMPORTANTE: los colores #9c0ccd y #0e0e13 de abajo parecen morado y gris, pero el filtro
-   de arriba los convierte en rosa carne y en el negro del cuerpo. No los cambies. */
-
-/* Tapa el círculo grande que rodea los botones de la derecha */
-.controller.ds4 .abxy::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 198px;
-  height: 198px;
-  margin: -99px 0 0 -99px;
-  border-radius: 50%;
-  background: #0e0e13;
-  z-index: -1;
-}
-
-/* Tapa el círculo grande que rodea la cruceta (lado izquierdo) */
-.controller.ds4 .dpad::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 198px;
-  height: 198px;
-  margin: -99px 0 0 -99px;
-  border-radius: 50%;
-  background: #0e0e13;
-  z-index: -1;
-}
-
-/* Botones de la derecha: disco negro, sin borde, con el símbolo en rosa carne */
+/* Botones de la derecha: disco negro con el símbolo en rosa carne */
 .controller.ds4 .abxy .button {
   background-color: #000000 !important;
   background-repeat: no-repeat !important;
@@ -53,21 +24,21 @@
 }
 
 .controller.ds4 .abxy .button.a {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M16 16L39 39M39 16L16 39' fill='none' stroke='%239c0ccd' stroke-width='3.4' stroke-linecap='round'/></svg>") !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M16 16L39 39M39 16L16 39' fill='none' stroke='%23e8a29b' stroke-width='3.4' stroke-linecap='round'/></svg>") !important;
 }
 .controller.ds4 .abxy .button.b {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><circle cx='27.5' cy='27.5' r='13' fill='none' stroke='%239c0ccd' stroke-width='3.4'/></svg>") !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><circle cx='27.5' cy='27.5' r='13' fill='none' stroke='%23e8a29b' stroke-width='3.4'/></svg>") !important;
 }
 .controller.ds4 .abxy .button.x {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><rect x='15' y='15' width='25' height='25' rx='1.5' fill='none' stroke='%239c0ccd' stroke-width='3.4'/></svg>") !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><rect x='15' y='15' width='25' height='25' rx='1.5' fill='none' stroke='%23e8a29b' stroke-width='3.4'/></svg>") !important;
 }
 .controller.ds4 .abxy .button.y {
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M27.5 13.5L41.5 38.5H13.5Z' fill='none' stroke='%239c0ccd' stroke-width='3.4' stroke-linejoin='round'/></svg>") !important;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M27.5 13.5L41.5 38.5H13.5Z' fill='none' stroke='%23e8a29b' stroke-width='3.4' stroke-linejoin='round'/></svg>") !important;
 }
 
 /* Pulsado: el disco se rellena de rosa carne y el símbolo pasa a negro */
 .controller.ds4 .abxy .button.pressed {
-  background-color: #9c0ccd !important;
+  background-color: #e8a29b !important;
 }
 .controller.ds4 .abxy .button.a.pressed {
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 55 55'><path d='M16 16L39 39M39 16L16 39' fill='none' stroke='%23000000' stroke-width='3.4' stroke-linecap='round'/></svg>") !important;
