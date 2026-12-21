@@ -1,5 +1,5 @@
 /* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow y SHARE/OPTIONS ocultos. */
-@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=21');
+@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=22');
 
 .controller.ds4 {
   --stick-cap: #0b0b0d;
@@ -75,9 +75,14 @@
     213px 419px, 592px 419px, 613px 470px, 192px 470px, 213px 419px) !important;
 }
 
-/* BOTONES ABXY: un poco mas pequenos y mas juntos (cambia 4px y .93 si quieres mas/menos) */
-.controller.ds4 .abxy .button   { transform: scale(.93) !important; }
-.controller.ds4 .abxy .button.y { transform: translate(0, 4px)  scale(.93) !important; }
-.controller.ds4 .abxy .button.a { transform: translate(0, -4px) scale(.93) !important; }
-.controller.ds4 .abxy .button.x { transform: translate(4px, 0)  scale(.93) !important; }
-.controller.ds4 .abxy .button.b { transform: translate(-4px, 0) scale(.93) !important; }
+/* BOTONES ABXY: 4px mas pequenos (55 -> 51) y 4px mas cerca del centro.
+   Se hace con tamano y margenes (no con transform), compensando el anclaje de cada boton. */
+.controller.ds4 .abxy .button {
+  width: 51px !important;
+  height: 51px !important;
+  background-size: 51px 51px !important;
+}
+.controller.ds4 .abxy .button.y { margin-left: 2px !important; margin-bottom: -2px !important; }
+.controller.ds4 .abxy .button.a { margin-left: 2px !important; margin-bottom: 6px !important; }
+.controller.ds4 .abxy .button.b { margin-top: 2px !important;  margin-right: 2px !important; }
+.controller.ds4 .abxy .button.x { margin-top: 2px !important;  margin-left: 6px !important; }
