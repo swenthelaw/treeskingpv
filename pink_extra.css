@@ -54,6 +54,18 @@
   background-color: var(--dpad-outline) !important;
 }
 
+/* TOUCHPAD: borde crema a juego con cruceta y botones */
+.controller.ds4 .touchpad {
+  box-sizing: border-box !important;
+  border: 2px solid var(--dpad-outline) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 6px rgba(220, 213, 201, 0.35), inset 0 0 4px rgba(220, 213, 201, 0.15) !important;
+}
+.controller.ds4 .touchpad.pressed {
+  border-color: var(--stick-gold) !important;
+  box-shadow: 0 0 10px rgba(214, 194, 124, 0.65), inset 0 0 6px rgba(214, 194, 124, 0.25) !important;
+}
+
 /* CRUCETA: contorno crema */
 .controller.ds4 .dpad {
   filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
