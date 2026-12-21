@@ -1,4 +1,4 @@
-/* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow, SHARE/OPTIONS ocultos, borde touchpad y grips. */
+/* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow y SHARE/OPTIONS ocultos. */
 @import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=27');
 
 .controller.ds4 {
@@ -6,8 +6,6 @@
   --stick-gold: #d6c27c;
   --stick-well: #7a6c37;
   --dpad-outline: #dcd5c9;
-  --grip-texture: rgba(220, 213, 201, 0.20);
-  --grip-edge: rgba(214, 194, 124, 0.35);
 }
 
 /* PALOS: sin inclinacion, anillo fijo */
@@ -33,8 +31,7 @@
     var(--stick-well) 33px 41px, var(--stick-gold) 41px 44px, transparent 44.5px) !important;
 }
 
-/* SHARE / OPTIONS: los botones siguen y reaccionan, pero sin texto ni sprite de GPV.
-   En reposo no se ve nada (el pozo ya esta en la imagen); al pulsar se rellena de crema. */
+/* SHARE / OPTIONS */
 .controller.ds4 .back,
 .controller.ds4 .start {
   display: block !important;
@@ -84,54 +81,39 @@
   filter: brightness(0) invert(1) sepia(.25) !important;
 }
 
-/* BOTONES DE LA DERECHA: el mismo glow crema */
+/* BOTONES DE LA DERECHA */
 .controller.ds4 .abxy .button {
   filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
 }
 
-/* PALOS ABAJO DEL TODO: subir 8px la posicion de reposo y recortar lo que sobresalga del cuerpo */
+/* PALOS ABAJO DEL TODO: sin clip-path que deforme los mangos */
 .controller.ds4 .sticks { margin-top: -8px !important; }
-.controller.ds4 {
-  position: relative !important;
-  clip-path: polygon(evenodd,
-    0 0, 806px 0, 806px 598px, 0 598px, 0 0,
-    213px 419px, 592px 419px, 613px 470px, 192px 470px, 213px 419px) !important;
-}
 
-/* GRIPS INFERIORES CON TEXTURA (izquierda y derecha) */
+/* GRIPS INFERIORES CON TEXTURA (sobre los mangos, sin alterar la forma del mando) */
 .controller.ds4::before,
 .controller.ds4::after {
   content: "" !important;
   position: absolute !important;
-  bottom: 18px !important;
-  width: 155px !important;
-  height: 195px !important;
+  bottom: 24px !important;
+  width: 120px !important;
+  height: 150px !important;
   pointer-events: none !important;
-  z-index: 3 !important;
-  background-image:
-    radial-gradient(var(--grip-texture) 1.1px, transparent 1.2px),
-    radial-gradient(rgba(11, 11, 13, 0.45) 1px, transparent 1.2px),
-    linear-gradient(180deg, rgba(214, 194, 124, 0.05), rgba(11, 11, 13, 0.35)) !important;
-  background-size: 7px 7px, 7px 7px, 100% 100% !important;
-  background-position: 0 0, 3.5px 3.5px, 0 0 !important;
-  opacity: 0.72 !important;
-  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 55%, #000 52%, transparent 100%) !important;
-  mask-image: radial-gradient(ellipse 78% 88% at 50% 55%, #000 52%, transparent 100%) !important;
+  z-index: 2 !important;
+  background-image: radial-gradient(rgba(220, 213, 201, 0.38) 1.2px, transparent 1.4px) !important;
+  background-size: 6px 6px !important;
+  -webkit-mask-image: radial-gradient(ellipse 65% 75% at 50% 60%, #000 35%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 65% 75% at 50% 60%, #000 35%, transparent 100%) !important;
 }
 .controller.ds4::before {
-  left: 34px !important;
-  transform: rotate(22deg) !important;
-  border-radius: 40% 40% 65% 65% / 25% 25% 75% 75% !important;
+  left: 52px !important;
+  transform: rotate(24deg) !important;
 }
 .controller.ds4::after {
-  right: 34px !important;
-  transform: rotate(-22deg) !important;
-  border-radius: 40% 40% 65% 65% / 25% 25% 75% 75% !important;
+  right: 52px !important;
+  transform: rotate(-24deg) !important;
 }
 
-/* BOTONES ABXY: posicion explicita de cada boton (ya no depende de como GPV los ancla).
-   Caja de 55px, disco pintado de 49px por dentro. Separacion del centro: 52px (antes ~59).
-   Para juntarlos mas, baja los 52 (p. ej. 49): top/left se recalculan restando lo mismo. */
+/* BOTONES ABXY */
 .controller.ds4 .abxy .button {
   box-sizing: border-box !important;
   position: absolute !important;
