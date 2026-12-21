@@ -1,12 +1,12 @@
 /* Skin rosa carne para GamepadViewer (PS4). Se carga con editcss= sobre la skin PlayStation 4.
-   Base: imagen propia (base_sakura.png) subida junto a este archivo. */
+   Base: imagen propia (base_flores.png) subida junto a este archivo. */
 
 @import url('https://marcopolodog.github.io/gistfilepurple.css');
 
 /* BASE: el mando entero es una sola imagen (806 x 598, igual que la caja del mando).
-   Cuerpo relleno con las flores de cerezo; sin anillos ni pozos de los palos. */
+   Cuerpo relleno con el estampado de flores; sin anillos ni pozos de los palos. */
 .controller.ds4 {
-  background-image: url("https://swenthelaw.github.io/treeskingpv/base_sakura.png") !important;
+  background-image: url("https://swenthelaw.github.io/treeskingpv/base_flores.png") !important;
   background-repeat: no-repeat !important;
   background-position: 0 0 !important;
   background-size: 806px 598px !important;
