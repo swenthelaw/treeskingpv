@@ -54,6 +54,26 @@
   background-color: var(--dpad-outline) !important;
 }
 
+/* TOUCHPAD: borde crema por fuera */
+.controller.ds4 .touchpad {
+  position: relative !important;
+  overflow: visible !important;
+}
+.controller.ds4 .touchpad::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: -3px !important;
+  border: 2px solid var(--dpad-outline) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 0 6px rgba(220, 213, 201, 0.35) !important;
+  pointer-events: none !important;
+  z-index: 5 !important;
+}
+.controller.ds4 .touchpad.pressed::after {
+  border-color: var(--stick-gold) !important;
+  box-shadow: 0 0 10px rgba(214, 194, 124, 0.65) !important;
+}
+
 /* CRUCETA: contorno crema */
 .controller.ds4 .dpad {
   filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
