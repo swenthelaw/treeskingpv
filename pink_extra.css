@@ -1,5 +1,5 @@
 /* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow y SHARE/OPTIONS ocultos. */
-@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=26');
+@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=27');
 
 .controller.ds4 {
   --stick-cap: #0b0b0d;
@@ -75,18 +75,23 @@
     213px 419px, 592px 419px, 613px 470px, 192px 470px, 213px 419px) !important;
 }
 
-/* BOTONES ABXY: caja de 51px (la que ya quedaba bien alineada) y el disco pintado 2px mas pequeno
-   por dentro (padding + background-clip), asi el centro de cada boton no se mueve. */
+/* BOTONES ABXY: posicion explicita de cada boton (ya no depende de como GPV los ancla).
+   Caja de 55px, disco pintado de 49px por dentro. Separacion del centro: 52px (antes ~59).
+   Para juntarlos mas, baja los 52 (p. ej. 49): top/left se recalculan restando lo mismo. */
 .controller.ds4 .abxy .button {
   box-sizing: border-box !important;
-  width: 51px !important;
-  height: 51px !important;
-  padding: 1px !important;
+  position: absolute !important;
+  width: 55px !important;
+  height: 55px !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  padding: 3px !important;
   background-clip: content-box !important;
   background-origin: content-box !important;
   background-size: 49px 49px !important;
 }
-.controller.ds4 .abxy .button.y { margin-left: 2px !important; margin-bottom: -5px !important; }
-.controller.ds4 .abxy .button.a { margin-left: 2px !important; margin-bottom: 9px !important; }
-.controller.ds4 .abxy .button.b { margin-top: 2px !important;  margin-right: 9px !important; }
-.controller.ds4 .abxy .button.x { margin-top: 2px !important;  margin-left: 9px !important; }
+.controller.ds4 .abxy .button.y { left: 58.5px !important;  top: 4.5px !important; }
+.controller.ds4 .abxy .button.a { left: 58.5px !important;  top: 108.5px !important; }
+.controller.ds4 .abxy .button.x { left: 6.5px !important;   top: 56.5px !important; }
+.controller.ds4 .abxy .button.b { left: 110.5px !important; top: 56.5px !important; }
