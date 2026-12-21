@@ -67,3 +67,11 @@
 .controller.ds4 .abxy .button {
   filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
 }
+
+/* PALOS ABAJO DEL TODO: subir 8px la posicion de reposo y recortar lo que sobresalga del cuerpo */
+.controller.ds4 .sticks { margin-top: -8px !important; }
+.controller.ds4 {
+  clip-path: polygon(evenodd,
+    0 0, 806px 0, 806px 598px, 0 598px, 0 0,
+    213px 419px, 592px 419px, 613px 470px, 192px 470px, 213px 419px) !important;
+}
