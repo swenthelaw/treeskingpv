@@ -31,9 +31,27 @@
     var(--stick-well) 33px 41px, var(--stick-gold) 41px 44px, transparent 44.5px) !important;
 }
 
-/* SHARE / OPTIONS: indicadores ocultos */
+/* SHARE / OPTIONS: los botones siguen y reaccionan, pero sin texto ni sprite de GPV.
+   En reposo no se ve nada (el pozo ya esta en la imagen); al pulsar se rellena de crema. */
 .controller.ds4 .back,
-.controller.ds4 .start { display: none !important; }
+.controller.ds4 .start {
+  display: block !important;
+  position: absolute !important;
+  top: 6px !important;
+  width: 29px !important;
+  height: 38px !important;
+  border-radius: 12px !important;
+  background-image: none !important;
+  background-color: transparent !important;
+  filter: none !important;
+  transform: none !important;
+}
+.controller.ds4 .back  { left: -1px !important; }
+.controller.ds4 .start { left: 323px !important; }
+.controller.ds4 .back.pressed,
+.controller.ds4 .start.pressed {
+  background-color: var(--dpad-outline) !important;
+}
 
 /* CRUCETA: contorno crema */
 .controller.ds4 .dpad {
