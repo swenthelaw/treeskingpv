@@ -43,7 +43,9 @@
   border-radius: 12px !important;
   background-image: none !important;
   background-color: transparent !important;
-  filter: none !important;
+  box-sizing: border-box !important;
+  border: 2px solid var(--dpad-outline) !important;
+  filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
   transform: none !important;
 }
 .controller.ds4 .back  { left: -1px !important; }
