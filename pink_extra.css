@@ -1,5 +1,5 @@
 /* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow y SHARE/OPTIONS ocultos. */
-@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=25');
+@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=26');
 
 .controller.ds4 {
   --stick-cap: #0b0b0d;
@@ -86,7 +86,7 @@
   background-origin: content-box !important;
   background-size: 49px 49px !important;
 }
-.controller.ds4 .abxy .button.y { margin-left: 2px !important; margin-bottom: -2px !important; }
-.controller.ds4 .abxy .button.a { margin-left: 2px !important; margin-bottom: 6px !important; }
-.controller.ds4 .abxy .button.b { margin-top: 2px !important;  margin-right: 6px !important; }
-.controller.ds4 .abxy .button.x { margin-top: 2px !important;  margin-left: 6px !important; }
+.controller.ds4 .abxy .button.y { margin-left: 2px !important; margin-bottom: -5px !important; }
+.controller.ds4 .abxy .button.a { margin-left: 2px !important; margin-bottom: 9px !important; }
+.controller.ds4 .abxy .button.b { margin-top: 2px !important;  margin-right: 9px !important; }
+.controller.ds4 .abxy .button.x { margin-top: 2px !important;  margin-left: 9px !important; }
