@@ -1,4 +1,4 @@
-/* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow y SHARE/OPTIONS ocultos. */
+/* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow, SHARE/OPTIONS ocultos, borde touchpad y grips. */
 @import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=27');
 
 .controller.ds4 {
@@ -6,6 +6,8 @@
   --stick-gold: #d6c27c;
   --stick-well: #7a6c37;
   --dpad-outline: #dcd5c9;
+  --grip-texture: rgba(220, 213, 201, 0.20);
+  --grip-edge: rgba(214, 194, 124, 0.35);
 }
 
 /* PALOS: sin inclinacion, anillo fijo */
@@ -90,9 +92,41 @@
 /* PALOS ABAJO DEL TODO: subir 8px la posicion de reposo y recortar lo que sobresalga del cuerpo */
 .controller.ds4 .sticks { margin-top: -8px !important; }
 .controller.ds4 {
+  position: relative !important;
   clip-path: polygon(evenodd,
     0 0, 806px 0, 806px 598px, 0 598px, 0 0,
     213px 419px, 592px 419px, 613px 470px, 192px 470px, 213px 419px) !important;
+}
+
+/* GRIPS INFERIORES CON TEXTURA (izquierda y derecha) */
+.controller.ds4::before,
+.controller.ds4::after {
+  content: "" !important;
+  position: absolute !important;
+  bottom: 18px !important;
+  width: 155px !important;
+  height: 195px !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  background-image:
+    radial-gradient(var(--grip-texture) 1.1px, transparent 1.2px),
+    radial-gradient(rgba(11, 11, 13, 0.45) 1px, transparent 1.2px),
+    linear-gradient(180deg, rgba(214, 194, 124, 0.05), rgba(11, 11, 13, 0.35)) !important;
+  background-size: 7px 7px, 7px 7px, 100% 100% !important;
+  background-position: 0 0, 3.5px 3.5px, 0 0 !important;
+  opacity: 0.72 !important;
+  -webkit-mask-image: radial-gradient(ellipse 78% 88% at 50% 55%, #000 52%, transparent 100%) !important;
+  mask-image: radial-gradient(ellipse 78% 88% at 50% 55%, #000 52%, transparent 100%) !important;
+}
+.controller.ds4::before {
+  left: 34px !important;
+  transform: rotate(22deg) !important;
+  border-radius: 40% 40% 65% 65% / 25% 25% 75% 75% !important;
+}
+.controller.ds4::after {
+  right: 34px !important;
+  transform: rotate(-22deg) !important;
+  border-radius: 40% 40% 65% 65% / 25% 25% 75% 75% !important;
 }
 
 /* BOTONES ABXY: posicion explicita de cada boton (ya no depende de como GPV los ancla).
