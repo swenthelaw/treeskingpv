@@ -1,5 +1,5 @@
 /* Ajustes sobre pink_inline.css. Carga pink_inline.css y añade palos, cruceta, glow y SHARE/OPTIONS ocultos. */
-@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=14');
+@import url('https://swenthelaw.github.io/treeskingpv/pink_inline.css?v=20');
 
 .controller.ds4 {
   --stick-cap: #0b0b0d;
@@ -43,9 +43,8 @@
   border-radius: 12px !important;
   background-image: none !important;
   background-color: transparent !important;
-  box-sizing: border-box !important;
-  border: 2px solid var(--dpad-outline) !important;
-  filter: drop-shadow(0 0 1px var(--dpad-outline)) drop-shadow(0 0 1px var(--dpad-outline)) !important;
+  border: 0 !important;
+  filter: none !important;
   transform: none !important;
 }
 .controller.ds4 .back  { left: -1px !important; }
